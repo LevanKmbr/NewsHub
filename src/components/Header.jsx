@@ -10,14 +10,24 @@ const Header = ({
 }) => {
   return (
     <header
-      className="d-flex justify-content-between align-items-center p-3"
+      className="d-flex flex-column flex-md-row justify-content-between align-items-center p-3"
       style={{ background: "linear-gradient(to right, #004d00, black)" }}
     >
-      <h2 style={{ cursor: "pointer" }}>NewsHub</h2>
-      <nav>
+      {/* Logo + Site name */}
+      <div className="d-flex align-items-center mb-2 mb-md-0">
+        <img
+          src="/images/logo.png"
+          alt="NewsHub Logo"
+          style={{ width: "40px", height: "40px", marginRight: "10px" }}
+        />
+        <h2 style={{ cursor: "pointer", margin: 0 }}>NewsHub</h2>
+      </div>
+
+      {/* Navigation */}
+      <nav className="d-flex flex-column flex-md-row align-items-center mt-2 mt-md-0">
         <Button
           variant="outline-light"
-          className="me-2"
+          className="me-md-2 mb-2 mb-md-0"
           onClick={() =>
             window.scrollTo({
               top: document.body.scrollHeight,
@@ -29,7 +39,7 @@ const Header = ({
         </Button>
         <Button
           variant="outline-light"
-          className="me-2 position-relative"
+          className="me-md-2 mb-2 mb-md-0 position-relative"
           onClick={() => setShowReadLater(true)}
         >
           Read Later
@@ -44,8 +54,8 @@ const Header = ({
         </Button>
         <Button
           variant={loggedIn ? "success" : "outline-light"}
+          className="me-md-2 mb-2 mb-md-0 logged-in-btn"
           onClick={() => setShowLogin(true)}
-          className="logged-in-btn"
         >
           {loggedIn ? "Logged In" : "Log In"}
         </Button>
